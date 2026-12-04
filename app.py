@@ -23,7 +23,7 @@ st.title("California's Changing Job Market: 1990–2025")
 
 st.caption("By Sid Burela")
 
-)
+
 
 st.markdown("""
 California's job market has experienced significant changes over the past
