@@ -114,4 +114,93 @@ dashboard = alt.vconcat(
     fontSize=18
 )
 
+st.markdown("""
+Two of the most significant increases in unemployment over the past
+few decades occurred around the Great Recession and the COVID-19
+pandemic. However, California was not the only state affected by
+these events. Comparing California's unemployment rate with the
+national rate helps put these changes into perspective and shows
+whether the state's job market followed similar patterns to the
+rest of the country.
+""")
+
+st.header("Was California Alone?")
+
+us_url = "https://fred.stlouisfed.org/graph/fredgraph.csv?id=UNRATENSA"
+
+us = pd.read_csv(us_url)
+
+us["Year"] = pd.to_datetime(us.iloc[:, 0]).dt.year
+us["UNRATENSA"] = pd.to_numeric(us["UNRATENSA"], errors="coerce")
+
+us = us.groupby("Year")["UNRATENSA"].mean().reset_index()
+
+us = us[us["Year"].between(1990, 2025)]
+
+us = us.rename(columns={"UNRATENSA": "Unemployment Rate"})
+us["Region"] = "United States"
+
+ca = california[["Year", "Unemployment Rate"]].copy()
+ca["Region"] = "California"
+
+comparison = pd.concat([ca, us], ignore_index=True)
+
+national_chart = alt.Chart(comparison).mark_line(
+    point=True
+).encode(
+    x=alt.X(
+        "Year:Q",
+        title="Year",
+        axis=alt.Axis(format="d"),
+        scale=alt.Scale(domain=[1990, 2025])
+    ),
+    y=alt.Y(
+        "Unemployment Rate:Q",
+        title="Unemployment Rate (%)"
+    ),
+    color=alt.Color(
+        "Region:N",
+        title="Region",
+        scale=alt.Scale(
+            domain=["California", "United States"],
+            range=["steelblue", "darkorange"]
+        )
+    ),
+    tooltip=[
+        alt.Tooltip("Region:N"),
+        alt.Tooltip("Year:Q", format="d"),
+        alt.Tooltip("Unemployment Rate:Q", format=".2f")
+    ]
+).properties(
+    height=400,
+    title="California vs. United States Unemployment Rates"
+).configure_axis(
+    labelFontSize=13,
+    titleFontSize=15
+).configure_title(
+    fontSize=18
+).configure_legend(
+    labelFontSize=13,
+    titleFontSize=15
+)
+
+st.altair_chart(national_chart, use_container_width=True)
+
+st.caption(
+    "Visualization created by Sidhant Burela. "
+    "Sources: California Employment Development Department "
+    "and U.S. Bureau of Labor Statistics via FRED."
+)
+
+st.markdown(
+    "[National Unemployment Dataset]"
+    "(https://fred.stlouisfed.org/series/UNRATENSA)"
+)
+
+st.caption(
+    "National rates are calculated by averaging available monthly "
+    "unemployment rates for each year. October 2025 data is missing "
+    "due to the federal government shutdown."
+)
+
 st.altair_chart(dashboard, use_container_width=True)
