@@ -21,7 +21,7 @@ counties = counties.sort_values("Year")
 
 st.title("California's Changing Job Market: 1990–2025")
 
-st.caption("By Sidhant Burela")
+st.caption("By Sid Burela")
 
 st.markdown("""
 California's job market has experienced significant changes over the past
@@ -115,13 +115,14 @@ dashboard = alt.vconcat(
 )
 
 st.markdown("""
-Two of the most significant increases in unemployment over the past
-few decades occurred around the Great Recession and the COVID-19
-pandemic. However, California was not the only state affected by
-these events. Comparing California's unemployment rate with the
-national rate helps put these changes into perspective and shows
-whether the state's job market followed similar patterns to the
-rest of the country.
+Two of the most significant increases in California's unemployment
+rate occurred around the Great Recession and the COVID-19 pandemic.
+California's unemployment rate reached approximately 12.3% in 2010
+and 10.1% in 2020. However, California was not the only state affected
+by these events. Comparing California's unemployment rate with the
+national rate helps put these increases into perspective and shows
+how the state's job market performed relative to the rest of the
+country.
 """)
 
 st.header("Was California Alone?")
@@ -279,16 +280,16 @@ st.altair_chart(recession_chart, use_container_width=True)
 st.caption(
     "Visualization created by Sidhant Burela. "
     "Source: California Employment Development Department."
-)
+    
 st.markdown("""
-Looking at unemployment at the national, state, and county levels
-shows why it is important to consider more than just a single
-unemployment rate. While statewide statistics are useful for
-understanding the overall condition of California's job market,
-they can hide differences between individual communities. Exploring
-these differences can help us better understand the challenges
-that people face when looking for employment and why economic
-recovery may look different depending on where someone lives.
+One of the most noticeable differences in the county comparison is
+how much higher unemployment was in Imperial County compared to
+the other four counties. In 2010, Imperial County had an unemployment
+rate of approximately 29%, while Santa Clara County had a rate of
+around 10.5%. Even though both counties experienced the same national
+economic downturn, their unemployment rates were considerably
+different. This shows how statewide statistics can hide the challenges
+that individual communities face when looking for employment.
 """)
 
 st.divider()
