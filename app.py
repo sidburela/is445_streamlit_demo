@@ -280,7 +280,7 @@ recession_chart = alt.Chart(county_comparison).mark_bar().encode(
 st.altair_chart(recession_chart, use_container_width=True)
 
 st.caption(
-    "Visualization created by Sidhant Burela. "
+    "Visualization created by Sid Burela. "
     "Source: California Employment Development Department."
 
 )
@@ -317,7 +317,7 @@ st.markdown("""
 
 **Visualization Credits**
 
-All visualizations in this article were created by Sidhant Burela
+All visualizations in this article were created by Sid Burela
 using Python, Pandas, and Altair.
 
 - Central visualization: California EDD data.
