@@ -204,3 +204,89 @@ st.caption(
 )
 
 st.altair_chart(dashboard, use_container_width=True)
+
+st.markdown("""
+Although comparing California to the rest of the country helps explain
+larger economic trends, statewide unemployment rates do not tell the
+whole story. Different parts of California have different industries
+and employment opportunities, meaning that an economic downturn may
+affect one county more severely than another. Comparing unemployment
+rates in 2010 and 2020 gives us a better understanding of how different
+communities experienced these two periods of economic uncertainty.
+""")
+
+st.header("How Did Different Counties Experience Economic Downturns?")
+
+selected_counties = [
+    "Imperial",
+    "Los Angeles",
+    "Alameda",
+    "San Diego",
+    "Santa Clara"
+]
+
+county_comparison = counties.copy()
+
+county_comparison["County"] = county_comparison["Area Name"].str.replace(
+    " County", "", regex=False
+)
+
+county_comparison = county_comparison[
+    (county_comparison["County"].isin(selected_counties)) &
+    (county_comparison["Year"].isin([2010, 2020]))
+]
+
+recession_chart = alt.Chart(county_comparison).mark_bar().encode(
+    x=alt.X(
+        "Unemployment Rate:Q",
+        title="Unemployment Rate (%)",
+        stack=None
+    ),
+    y=alt.Y(
+        "County:N",
+        title="County",
+        sort=selected_counties
+    ),
+    yOffset=alt.YOffset("Year:O"),
+    color=alt.Color(
+        "Year:O",
+        title="Year",
+        scale=alt.Scale(
+            domain=[2010, 2020],
+            range=["steelblue", "darkorange"]
+        )
+    ),
+    tooltip=[
+        alt.Tooltip("County:N"),
+        alt.Tooltip("Year:O"),
+        alt.Tooltip("Unemployment Rate:Q", format=".1f")
+    ]
+).properties(
+    height=350,
+    title="County Unemployment Rates in 2010 and 2020"
+).configure_axis(
+    labelFontSize=13,
+    titleFontSize=15
+).configure_title(
+    fontSize=18
+).configure_legend(
+    labelFontSize=13,
+    titleFontSize=15
+)
+
+st.altair_chart(recession_chart, use_container_width=True)
+
+st.caption(
+    "Visualization created by Sidhant Burela. "
+    "Source: California Employment Development Department."
+)
+st.markdown("""
+Looking at unemployment at the national, state, and county levels
+shows why it is important to consider more than just a single
+unemployment rate. While statewide statistics are useful for
+understanding the overall condition of California's job market,
+they can hide differences between individual communities. Exploring
+these differences can help us better understand the challenges
+that people face when looking for employment and why economic
+recovery may look different depending on where someone lives.
+""")
