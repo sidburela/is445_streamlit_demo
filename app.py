@@ -23,6 +23,8 @@ st.title("California's Changing Job Market: 1990–2025")
 
 st.caption("By Sid Burela")
 
+)
+
 st.markdown("""
 California's job market has experienced significant changes over the past
 35 years. From the Great Recession to the COVID-19 pandemic, periods of
