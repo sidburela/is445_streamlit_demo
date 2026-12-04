@@ -280,7 +280,7 @@ recession_chart = alt.Chart(county_comparison).mark_bar().encode(
 st.altair_chart(recession_chart, use_container_width=True)
 
 st.caption(
-    "Visualization created by Sid Burela. "
+    "Visualization created by Sid Burela."
     "Source: California Employment Development Department."
 
 )
