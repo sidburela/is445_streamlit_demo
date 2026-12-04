@@ -3,7 +3,7 @@ import pandas as pd
 import altair as alt
 
 st.set_page_config(
-    page_title="California's Changing Job Market",
+    page_title="The Other Side of the Golden State: 35 Years of Unemployment",
     layout="wide"
 )
 
