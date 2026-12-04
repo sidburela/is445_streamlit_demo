@@ -290,3 +290,37 @@ these differences can help us better understand the challenges
 that people face when looking for employment and why economic
 recovery may look different depending on where someone lives.
 """)
+
+st.divider()
+
+st.header("Data Sources and References")
+
+st.markdown("""
+**Primary Dataset**
+
+- California Employment Development Department (EDD).
+  Labor Force and Unemployment Data, Annual Averages.
+- [Download California Unemployment Dataset](
+  https://publish.data.ca.gov/dataset/74b655ae-6158-41ab-81ef-a02984a17cc1/resource/0d49b0b6-a012-4041-82cb-acebd0d3e8b4/download/laborforceandunemployment_annual_202668.csv)
+- [California Labor Market Information](https://labormarketinfo.edd.ca.gov/)
+
+**Contextual Dataset**
+
+- U.S. Bureau of Labor Statistics. Unemployment Rate,
+  Not Seasonally Adjusted, retrieved through FRED.
+- [National Unemployment Dataset](https://fred.stlouisfed.org/series/UNRATENSA)
+
+**Visualization Credits**
+
+All visualizations in this article were created by Sidhant Burela
+using Python, Pandas, and Altair.
+
+- Central visualization: California EDD data.
+- California vs. United States: California EDD and BLS data.
+- County unemployment comparison: California EDD data.
+""")
+
+st.markdown(
+    "[View the Python code used to create all visualizations]"
+    "(https://github.com/sidburela/is445-final-3.1-sburela2/blob/main/app.py)"
+)
