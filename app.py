@@ -190,7 +190,7 @@ national_chart = alt.Chart(comparison).mark_line(
 st.altair_chart(national_chart, use_container_width=True)
 
 st.caption(
-    "Visualization created by Sidhant Burela. "
+    "Visualization created by Sid Burela. "
     "Sources: California Employment Development Department "
     "and U.S. Bureau of Labor Statistics via FRED."
 )
