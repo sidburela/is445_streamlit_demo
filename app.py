@@ -19,7 +19,7 @@ counties = df[df["Area Type"] == "County"].copy()
 california = california.sort_values("Year")
 counties = counties.sort_values("Year")
 
-st.title("California's Changing Job Market: 1990–2025")
+st.title("The Other Side of the Golden State: 35 Years of Unemployment")
 
 st.caption("By Sid Burela")
 
