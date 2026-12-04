@@ -282,6 +282,8 @@ st.altair_chart(recession_chart, use_container_width=True)
 st.caption(
     "Visualization created by Sidhant Burela. "
     "Source: California Employment Development Department."
+
+)
     
 st.markdown("""
 One of the most noticeable differences in the county comparison is
